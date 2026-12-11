@@ -1,0 +1,22 @@
+# Python 3.12 environment used for phase 1
+cffi==2.1.1
+cryptography==50.0.2
+numpy==2.5.5
+pandas==3.1.1
+pycparser==3.12
+PyMySQL[rsa]==1.2.4
+python-dateutil==4.0.0
+python-dotenv==1.2.4
+SQLAlchemy==2.1.9
+typing_extensions==4.16.0
+tzdata==2026.6
+
+# Phase 2 charts
+matplotlib==3.11.2
+contourpy==1.4.0
+cycler==0.12.1
+fonttools==4.68.0
+kiwisolver==1.5.1
+packaging==26.4
+pillow==13.0.0
+pyparsing==3.3.3

@@ -1,0 +1,138 @@
+{
+  "windows": {
+    "internal": "2018-03-01",
+    "case_snapshot": "2018-05-01",
+    "holdout": "2018-06-01",
+    "holdout_label_end_exclusive": "2018-07-01",
+    "holdout_maturity_exclusive": "2018-07-31"
+  },
+  "lookbacks": [
+    30,
+    60,
+    90
+  ],
+  "pools": {
+    "dual": "historical handoff_n and review_n >= Phase 3 frozen minimum",
+    "handoff": "historical handoff_n >= Phase 3 frozen minimum",
+    "high_value_risk": "Phase 3 main layer B: high value, both samples sufficient, frozen combined score > 0"
+  },
+  "methods": {
+    "raw_handoff": "w90_handoff_rate (Phase 3 precision)",
+    "handoff_wilson": "max(0, handoff_wilson_low - frozen_handoff_benchmark)",
+    "combined_wilson": "Phase 3 frozen 70/30 handoff/review Wilson positive gap score",
+    "historical_gmv": "w90_gmv to cents",
+    "historical_late_orders": "w90_handoff_events",
+    "excess_risk_volume": "w90_handoff_n * max(0, handoff_wilson_low - frozen_handoff_benchmark)",
+    "random": "uniform within-pool permutation without replacement"
+  },
+  "unavailable_methods": {
+    "handoff": [
+      "combined_wilson"
+    ]
+  },
+  "tie_break": "score descending, seller_id ascending",
+  "budgets": {
+    "fixed": [
+      10,
+      20,
+      30,
+      50,
+      100
+    ],
+    "percent": [
+      5,
+      10,
+      20,
+      30
+    ],
+    "rounding": "ceil and cap at pool size"
+  },
+  "random": {
+    "seed": 271828,
+    "repeats": 200,
+    "interval_percentiles": [
+      5,
+      95
+    ],
+    "seed_recipe": "first 8 SHA-256 bytes of seed|cutoff|pool|zero-based replicate, big endian"
+  },
+  "metrics": {
+    "historical_gmv_coverage": "selected 90d GMV / pool 90d GMV",
+    "historical_risk_order_coverage": "selected 90d late handoffs / pool 90d late handoffs",
+    "confirmed_high_risk_seller_coverage": "selected confirmed positive / pool confirmed positive",
+    "future_late_order_coverage_pool": "selected future late handoffs / pool future late handoffs",
+    "future_late_order_coverage_platform": "selected future late handoffs / whole platform future late handoffs, including new sellers",
+    "future_eligible_handoff_coverage_pool": "selected future eligible handoffs / pool future eligible handoffs",
+    "selected_evaluable_rate": "selected evaluable / selected",
+    "precision_among_evaluable": "confirmed hits / selected evaluable",
+    "confirmed_hits_over_selected": "confirmed hits / selected; unknown remains unknown",
+    "future_late_orders_per_slot": "selected future late handoffs / selected"
+  },
+  "display": {
+    "curve_cutoff": "2018-06-01",
+    "focus_pool": "dual",
+    "focus_budget": "top_30",
+    "comparison_budgets": [
+      "top_10",
+      "top_20",
+      "top_30",
+      "top_50",
+      "top_100"
+    ]
+  },
+  "strategy": {
+    "c_growth_floor": 0.1,
+    "c_min_recent_orders": 3,
+    "c_min_active_months": 2,
+    "a_order_decline_alert": -0.2,
+    "u_missing_trade_days": 90,
+    "case_ids_prefix_length": 8
+  },
+  "simulation": {
+    "participation": [
+      0.4,
+      0.6,
+      0.8
+    ],
+    "late_reduction": [
+      0.05,
+      0.1,
+      0.2,
+      0.3
+    ],
+    "units": {
+      "light_reminder": 1,
+      "handoff_coaching": 2,
+      "dual_diagnosis": 4
+    },
+    "uniform_capacity_units": [
+      20,
+      60,
+      100,
+      200
+    ],
+    "reference_participation": 0.6,
+    "reference_late_reduction": 0.1
+  },
+  "experiment": {
+    "mde": [
+      0.02,
+      0.03,
+      0.05,
+      0.08
+    ],
+    "rho": [
+      0.01,
+      0.05,
+      0.1,
+      0.2
+    ],
+    "alpha": 0.05,
+    "power": 0.8,
+    "windows_days": [
+      30,
+      60
+    ],
+    "attrition_reserve": 0.1
+  }
+}

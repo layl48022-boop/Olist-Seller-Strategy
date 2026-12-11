@@ -1,0 +1,771 @@
+{
+  "trend": [
+    {
+      "purchase_month": "2017-02-01",
+      "gmv": "234223.40",
+      "valid_order_count": "1653",
+      "active_seller_count": "402",
+      "avg_seller_gmv": "582.645274"
+    },
+    {
+      "purchase_month": "2017-03-01",
+      "gmv": "359198.85",
+      "valid_order_count": "2546",
+      "active_seller_count": "476",
+      "avg_seller_gmv": "754.619433"
+    },
+    {
+      "purchase_month": "2017-04-01",
+      "gmv": "340669.68",
+      "valid_order_count": "2303",
+      "active_seller_count": "488",
+      "avg_seller_gmv": "698.093607"
+    },
+    {
+      "purchase_month": "2017-05-01",
+      "gmv": "489338.25",
+      "valid_order_count": "3546",
+      "active_seller_count": "563",
+      "avg_seller_gmv": "869.162078"
+    },
+    {
+      "purchase_month": "2017-06-01",
+      "gmv": "421923.37",
+      "valid_order_count": "3135",
+      "active_seller_count": "519",
+      "avg_seller_gmv": "812.954470"
+    },
+    {
+      "purchase_month": "2017-07-01",
+      "gmv": "481604.52",
+      "valid_order_count": "3872",
+      "active_seller_count": "593",
+      "avg_seller_gmv": "812.149275"
+    },
+    {
+      "purchase_month": "2017-08-01",
+      "gmv": "554699.70",
+      "valid_order_count": "4193",
+      "active_seller_count": "683",
+      "avg_seller_gmv": "812.151830"
+    },
+    {
+      "purchase_month": "2017-09-01",
+      "gmv": "607399.67",
+      "valid_order_count": "4150",
+      "active_seller_count": "711",
+      "avg_seller_gmv": "854.289269"
+    },
+    {
+      "purchase_month": "2017-10-01",
+      "gmv": "648247.65",
+      "valid_order_count": "4478",
+      "active_seller_count": "762",
+      "avg_seller_gmv": "850.718701"
+    },
+    {
+      "purchase_month": "2017-11-01",
+      "gmv": "987765.37",
+      "valid_order_count": "7289",
+      "active_seller_count": "937",
+      "avg_seller_gmv": "1054.178623"
+    },
+    {
+      "purchase_month": "2017-12-01",
+      "gmv": "726033.19",
+      "valid_order_count": "5513",
+      "active_seller_count": "846",
+      "avg_seller_gmv": "858.195260"
+    },
+    {
+      "purchase_month": "2018-01-01",
+      "gmv": "924645.00",
+      "valid_order_count": "7069",
+      "active_seller_count": "956",
+      "avg_seller_gmv": "967.201883"
+    },
+    {
+      "purchase_month": "2018-02-01",
+      "gmv": "826437.13",
+      "valid_order_count": "6555",
+      "active_seller_count": "928",
+      "avg_seller_gmv": "890.557252"
+    },
+    {
+      "purchase_month": "2018-03-01",
+      "gmv": "953356.25",
+      "valid_order_count": "7003",
+      "active_seller_count": "981",
+      "avg_seller_gmv": "971.820846"
+    },
+    {
+      "purchase_month": "2018-04-01",
+      "gmv": "973534.09",
+      "valid_order_count": "6798",
+      "active_seller_count": "1105",
+      "avg_seller_gmv": "881.026326"
+    },
+    {
+      "purchase_month": "2018-05-01",
+      "gmv": "977544.69",
+      "valid_order_count": "6749",
+      "active_seller_count": "1105",
+      "avg_seller_gmv": "884.655828"
+    },
+    {
+      "purchase_month": "2018-06-01",
+      "gmv": "856077.86",
+      "valid_order_count": "6099",
+      "active_seller_count": "1165",
+      "avg_seller_gmv": "734.830781"
+    },
+    {
+      "purchase_month": "2018-07-01",
+      "gmv": "867953.46",
+      "valid_order_count": "6159",
+      "active_seller_count": "1238",
+      "avg_seller_gmv": "701.093263"
+    }
+  ],
+  "endpoint": {
+    "prior_gmv": "234223.40",
+    "gmv": "867953.46",
+    "delta_gmv": "633730.06",
+    "order_scale": "636743.67",
+    "order_aov": "-3013.61",
+    "seller_scale": "536602.71",
+    "seller_yield": "97127.35"
+  },
+  "june": {
+    "prior_gmv": "977544.69",
+    "gmv": "856077.86",
+    "delta_gmv": "-121466.83",
+    "order_scale": "-92692.12",
+    "order_aov": "-28774.71",
+    "seller_scale": "48584.60",
+    "seller_yield": "-170051.43"
+  },
+  "june_groups": [
+    {
+      "seller_group": "both",
+      "seller_count": "799",
+      "prior_orders": "6287",
+      "current_orders": "5547",
+      "delta_gmv": "-120489.82"
+    },
+    {
+      "seller_group": "current_only",
+      "seller_count": "366",
+      "prior_orders": "0",
+      "current_orders": "666",
+      "delta_gmv": "114409.79"
+    },
+    {
+      "seller_group": "prior_only",
+      "seller_count": "306",
+      "prior_orders": "576",
+      "current_orders": "0",
+      "delta_gmv": "-115386.80"
+    }
+  ],
+  "category": [
+    {
+      "category_en": "watches_gifts",
+      "prior_gmv": "156880.39",
+      "gmv": "544566.90",
+      "growth_rate": "2.47122352",
+      "prior_orders": "578",
+      "orders": "2709",
+      "matrix_class": "高规模·高增长"
+    },
+    {
+      "category_en": "health_beauty",
+      "prior_gmv": "182125.03",
+      "gmv": "564927.89",
+      "growth_rate": "2.10186848",
+      "prior_orders": "1265",
+      "orders": "3977",
+      "matrix_class": "高规模·高增长"
+    },
+    {
+      "category_en": "sports_leisure",
+      "prior_gmv": "166887.42",
+      "gmv": "380133.25",
+      "growth_rate": "1.27778253",
+      "prior_orders": "1310",
+      "orders": "2966",
+      "matrix_class": "高规模·高增长"
+    },
+    {
+      "category_en": "bed_bath_table",
+      "prior_gmv": "194059.83",
+      "gmv": "396059.63",
+      "growth_rate": "1.04091506",
+      "prior_orders": "1760",
+      "orders": "3600",
+      "matrix_class": "高规模·低增长"
+    },
+    {
+      "category_en": "computers_accessories",
+      "prior_gmv": "176880.66",
+      "gmv": "375712.79",
+      "growth_rate": "1.12410328",
+      "prior_orders": "1088",
+      "orders": "3018",
+      "matrix_class": "高规模·高增长"
+    },
+    {
+      "category_en": "housewares",
+      "prior_gmv": "101279.12",
+      "gmv": "295613.36",
+      "growth_rate": "1.91879866",
+      "prior_orders": "1124",
+      "orders": "2485",
+      "matrix_class": "高规模·高增长"
+    },
+    {
+      "category_en": "furniture_decor",
+      "prior_gmv": "124226.06",
+      "gmv": "286682.21",
+      "growth_rate": "1.30774614",
+      "prior_orders": "1280",
+      "orders": "2339",
+      "matrix_class": "高规模·高增长"
+    },
+    {
+      "category_en": "auto",
+      "prior_gmv": "101504.84",
+      "gmv": "262400.70",
+      "growth_rate": "1.58510530",
+      "prior_orders": "522",
+      "orders": "1831",
+      "matrix_class": "高规模·高增长"
+    },
+    {
+      "category_en": "baby",
+      "prior_gmv": "42620.28",
+      "gmv": "199515.34",
+      "growth_rate": "3.68123016",
+      "prior_orders": "408",
+      "orders": "1217",
+      "matrix_class": "高规模·高增长"
+    },
+    {
+      "category_en": "telephony",
+      "prior_gmv": "46163.39",
+      "gmv": "122850.69",
+      "growth_rate": "1.66121466",
+      "prior_orders": "865",
+      "orders": "1534",
+      "matrix_class": "低规模·高增长"
+    },
+    {
+      "category_en": "garden_tools",
+      "prior_gmv": "107663.27",
+      "gmv": "169078.44",
+      "growth_rate": "0.57043753",
+      "prior_orders": "642",
+      "orders": "1187",
+      "matrix_class": "高规模·低增长"
+    },
+    {
+      "category_en": "pet_shop",
+      "prior_gmv": "37858.38",
+      "gmv": "91445.51",
+      "growth_rate": "1.41546284",
+      "prior_orders": "318",
+      "orders": "760",
+      "matrix_class": "低规模·高增长"
+    },
+    {
+      "category_en": "office_furniture",
+      "prior_gmv": "63626.30",
+      "gmv": "114334.06",
+      "growth_rate": "0.79696226",
+      "prior_orders": "342",
+      "orders": "508",
+      "matrix_class": "低规模·低增长"
+    },
+    {
+      "category_en": "stationery",
+      "prior_gmv": "28796.06",
+      "gmv": "77347.38",
+      "growth_rate": "1.68604038",
+      "prior_orders": "279",
+      "orders": "841",
+      "matrix_class": "低规模·高增长"
+    },
+    {
+      "category_en": "electronics",
+      "prior_gmv": "25502.28",
+      "gmv": "73111.75",
+      "growth_rate": "1.86687112",
+      "prior_orders": "275",
+      "orders": "1273",
+      "matrix_class": "低规模·高增长"
+    },
+    {
+      "category_en": "home_appliances",
+      "prior_gmv": "9645.57",
+      "gmv": "47591.75",
+      "growth_rate": "3.93405263",
+      "prior_orders": "132",
+      "orders": "427",
+      "matrix_class": "低规模·高增长"
+    },
+    {
+      "category_en": "toys",
+      "prior_gmv": "96206.08",
+      "gmv": "129816.67",
+      "growth_rate": "0.34936035",
+      "prior_orders": "802",
+      "orders": "1073",
+      "matrix_class": "高规模·低增长"
+    },
+    {
+      "category_en": "perfumery",
+      "prior_gmv": "103755.66",
+      "gmv": "129976.89",
+      "growth_rate": "0.25272096",
+      "prior_orders": "634",
+      "orders": "1048",
+      "matrix_class": "高规模·低增长"
+    },
+    {
+      "category_en": "fashion_bags_accessories",
+      "prior_gmv": "29029.91",
+      "gmv": "53533.18",
+      "growth_rate": "0.84406979",
+      "prior_orders": "382",
+      "orders": "583",
+      "matrix_class": "低规模·低增长"
+    },
+    {
+      "category_en": "consoles_games",
+      "prior_gmv": "31129.16",
+      "gmv": "49802.49",
+      "growth_rate": "0.59986617",
+      "prior_orders": "175",
+      "orders": "268",
+      "matrix_class": "低规模·低增长"
+    },
+    {
+      "category_en": "cool_stuff",
+      "prior_gmv": "161184.99",
+      "gmv": "173006.40",
+      "growth_rate": "0.07334064",
+      "prior_orders": "941",
+      "orders": "990",
+      "matrix_class": "高规模·低增长"
+    },
+    {
+      "category_en": "furniture_living_room",
+      "prior_gmv": "18825.85",
+      "gmv": "25935.82",
+      "growth_rate": "0.37767060",
+      "prior_orders": "105",
+      "orders": "151",
+      "matrix_class": "低规模·低增长"
+    },
+    {
+      "category_en": "small_appliances",
+      "prior_gmv": "60065.10",
+      "gmv": "65483.07",
+      "growth_rate": "0.09020163",
+      "prior_orders": "145",
+      "orders": "241",
+      "matrix_class": "低规模·低增长"
+    },
+    {
+      "category_en": "home_confort",
+      "prior_gmv": "17445.28",
+      "gmv": "15476.21",
+      "growth_rate": "-0.11287122",
+      "prior_orders": "116",
+      "orders": "113",
+      "matrix_class": "低规模·低增长"
+    },
+    {
+      "category_en": "luggage_accessories",
+      "prior_gmv": "43667.02",
+      "gmv": "38466.86",
+      "growth_rate": "-0.11908667",
+      "prior_orders": "295",
+      "orders": "280",
+      "matrix_class": "低规模·低增长"
+    }
+  ],
+  "category_cutoffs": {
+    "size_threshold": "129816.670",
+    "growth_threshold": "1.124103280",
+    "min_orders_each_period": "100"
+  },
+  "routes": [
+    {
+      "key": "within",
+      "triple_n": "31084",
+      "pre_mean": "3.1761806155036294",
+      "post_mean": "4.953895950474103",
+      "total_mean": "8.130076565977733",
+      "late_n": "31113",
+      "late_events": "1267"
+    },
+    {
+      "key": "cross",
+      "triple_n": "56744",
+      "pre_mean": "3.30870036022735",
+      "post_mean": "12.254991513623892",
+      "total_mean": "15.56369187385124",
+      "late_n": "56833",
+      "late_events": "4836"
+    }
+  ],
+  "cohort": [
+    {
+      "days": 30,
+      "eligible": 2360,
+      "repeat": 1414,
+      "active": 1414
+    },
+    {
+      "days": 60,
+      "eligible": 2171,
+      "repeat": 1600,
+      "active": 1214
+    },
+    {
+      "days": 90,
+      "eligible": 2012,
+      "repeat": 1590,
+      "active": 1091
+    }
+  ],
+  "layers": [
+    {
+      "tier": "A",
+      "sellers": "198",
+      "seller_share": "0.08939052",
+      "gmv_share": "0.31368483"
+    },
+    {
+      "tier": "B",
+      "sellers": "144",
+      "seller_share": "0.06501129",
+      "gmv_share": "0.41728352"
+    },
+    {
+      "tier": "C",
+      "sellers": "29",
+      "seller_share": "0.01309255",
+      "gmv_share": "0.0067736"
+    },
+    {
+      "tier": "D",
+      "sellers": "13",
+      "seller_share": "0.00586907",
+      "gmv_share": "0.00424626"
+    },
+    {
+      "tier": "U",
+      "sellers": "1831",
+      "seller_share": "0.82663657",
+      "gmv_share": "0.25801179"
+    }
+  ],
+  "budget": [
+    {
+      "budget": "top_10",
+      "method": "raw_handoff",
+      "selected_sellers": "10",
+      "future_late_orders": "11",
+      "pool_future_late_orders": "274",
+      "historical_gmv_coverage": "0.01805568"
+    },
+    {
+      "budget": "top_20",
+      "method": "raw_handoff",
+      "selected_sellers": "20",
+      "future_late_orders": "32",
+      "pool_future_late_orders": "274",
+      "historical_gmv_coverage": "0.04799386"
+    },
+    {
+      "budget": "top_30",
+      "method": "raw_handoff",
+      "selected_sellers": "30",
+      "future_late_orders": "43",
+      "pool_future_late_orders": "274",
+      "historical_gmv_coverage": "0.08681789"
+    },
+    {
+      "budget": "top_50",
+      "method": "raw_handoff",
+      "selected_sellers": "50",
+      "future_late_orders": "58",
+      "pool_future_late_orders": "274",
+      "historical_gmv_coverage": "0.11863239"
+    },
+    {
+      "budget": "top_100",
+      "method": "raw_handoff",
+      "selected_sellers": "100",
+      "future_late_orders": "95",
+      "pool_future_late_orders": "274",
+      "historical_gmv_coverage": "0.27840649"
+    },
+    {
+      "budget": "top_10",
+      "method": "handoff_wilson",
+      "selected_sellers": "10",
+      "future_late_orders": "15",
+      "pool_future_late_orders": "274",
+      "historical_gmv_coverage": "0.04957692"
+    },
+    {
+      "budget": "top_20",
+      "method": "handoff_wilson",
+      "selected_sellers": "20",
+      "future_late_orders": "32",
+      "pool_future_late_orders": "274",
+      "historical_gmv_coverage": "0.06871282"
+    },
+    {
+      "budget": "top_30",
+      "method": "handoff_wilson",
+      "selected_sellers": "30",
+      "future_late_orders": "60",
+      "pool_future_late_orders": "274",
+      "historical_gmv_coverage": "0.13014971"
+    },
+    {
+      "budget": "top_50",
+      "method": "handoff_wilson",
+      "selected_sellers": "50",
+      "future_late_orders": "67",
+      "pool_future_late_orders": "274",
+      "historical_gmv_coverage": "0.1805709"
+    },
+    {
+      "budget": "top_100",
+      "method": "handoff_wilson",
+      "selected_sellers": "100",
+      "future_late_orders": "110",
+      "pool_future_late_orders": "274",
+      "historical_gmv_coverage": "0.28926789"
+    },
+    {
+      "budget": "top_10",
+      "method": "combined_wilson",
+      "selected_sellers": "10",
+      "future_late_orders": "24",
+      "pool_future_late_orders": "274",
+      "historical_gmv_coverage": "0.04552431"
+    },
+    {
+      "budget": "top_20",
+      "method": "combined_wilson",
+      "selected_sellers": "20",
+      "future_late_orders": "37",
+      "pool_future_late_orders": "274",
+      "historical_gmv_coverage": "0.07119764"
+    },
+    {
+      "budget": "top_30",
+      "method": "combined_wilson",
+      "selected_sellers": "30",
+      "future_late_orders": "50",
+      "pool_future_late_orders": "274",
+      "historical_gmv_coverage": "0.14343537"
+    },
+    {
+      "budget": "top_50",
+      "method": "combined_wilson",
+      "selected_sellers": "50",
+      "future_late_orders": "73",
+      "pool_future_late_orders": "274",
+      "historical_gmv_coverage": "0.19065632"
+    },
+    {
+      "budget": "top_100",
+      "method": "combined_wilson",
+      "selected_sellers": "100",
+      "future_late_orders": "142",
+      "pool_future_late_orders": "274",
+      "historical_gmv_coverage": "0.39506907"
+    },
+    {
+      "budget": "top_10",
+      "method": "historical_gmv",
+      "selected_sellers": "10",
+      "future_late_orders": "61",
+      "pool_future_late_orders": "274",
+      "historical_gmv_coverage": "0.23058497"
+    },
+    {
+      "budget": "top_20",
+      "method": "historical_gmv",
+      "selected_sellers": "20",
+      "future_late_orders": "70",
+      "pool_future_late_orders": "274",
+      "historical_gmv_coverage": "0.33828585"
+    },
+    {
+      "budget": "top_30",
+      "method": "historical_gmv",
+      "selected_sellers": "30",
+      "future_late_orders": "94",
+      "pool_future_late_orders": "274",
+      "historical_gmv_coverage": "0.40825771"
+    },
+    {
+      "budget": "top_50",
+      "method": "historical_gmv",
+      "selected_sellers": "50",
+      "future_late_orders": "131",
+      "pool_future_late_orders": "274",
+      "historical_gmv_coverage": "0.51484113"
+    },
+    {
+      "budget": "top_100",
+      "method": "historical_gmv",
+      "selected_sellers": "100",
+      "future_late_orders": "158",
+      "pool_future_late_orders": "274",
+      "historical_gmv_coverage": "0.68373449"
+    },
+    {
+      "budget": "top_10",
+      "method": "historical_late_orders",
+      "selected_sellers": "10",
+      "future_late_orders": "33",
+      "pool_future_late_orders": "274",
+      "historical_gmv_coverage": "0.08794286"
+    },
+    {
+      "budget": "top_20",
+      "method": "historical_late_orders",
+      "selected_sellers": "20",
+      "future_late_orders": "81",
+      "pool_future_late_orders": "274",
+      "historical_gmv_coverage": "0.18174552"
+    },
+    {
+      "budget": "top_30",
+      "method": "historical_late_orders",
+      "selected_sellers": "30",
+      "future_late_orders": "107",
+      "pool_future_late_orders": "274",
+      "historical_gmv_coverage": "0.22065704"
+    },
+    {
+      "budget": "top_50",
+      "method": "historical_late_orders",
+      "selected_sellers": "50",
+      "future_late_orders": "131",
+      "pool_future_late_orders": "274",
+      "historical_gmv_coverage": "0.29482096"
+    },
+    {
+      "budget": "top_100",
+      "method": "historical_late_orders",
+      "selected_sellers": "100",
+      "future_late_orders": "172",
+      "pool_future_late_orders": "274",
+      "historical_gmv_coverage": "0.4190116"
+    },
+    {
+      "budget": "top_10",
+      "method": "excess_risk_volume",
+      "selected_sellers": "10",
+      "future_late_orders": "32",
+      "pool_future_late_orders": "274",
+      "historical_gmv_coverage": "0.08495694"
+    },
+    {
+      "budget": "top_20",
+      "method": "excess_risk_volume",
+      "selected_sellers": "20",
+      "future_late_orders": "52",
+      "pool_future_late_orders": "274",
+      "historical_gmv_coverage": "0.11500678"
+    },
+    {
+      "budget": "top_30",
+      "method": "excess_risk_volume",
+      "selected_sellers": "30",
+      "future_late_orders": "61",
+      "pool_future_late_orders": "274",
+      "historical_gmv_coverage": "0.13646461"
+    },
+    {
+      "budget": "top_50",
+      "method": "excess_risk_volume",
+      "selected_sellers": "50",
+      "future_late_orders": "67",
+      "pool_future_late_orders": "274",
+      "historical_gmv_coverage": "0.1805709"
+    },
+    {
+      "budget": "top_100",
+      "method": "excess_risk_volume",
+      "selected_sellers": "100",
+      "future_late_orders": "110",
+      "pool_future_late_orders": "274",
+      "historical_gmv_coverage": "0.28926789"
+    },
+    {
+      "budget": "top_10",
+      "method": "random",
+      "selected_sellers": "10.0",
+      "future_late_orders": "7.205",
+      "pool_future_late_orders": "274",
+      "historical_gmv_coverage": "0.025722"
+    },
+    {
+      "budget": "top_20",
+      "method": "random",
+      "selected_sellers": "20.0",
+      "future_late_orders": "13.975",
+      "pool_future_late_orders": "274",
+      "historical_gmv_coverage": "0.05022938"
+    },
+    {
+      "budget": "top_30",
+      "method": "random",
+      "selected_sellers": "30.0",
+      "future_late_orders": "21.015",
+      "pool_future_late_orders": "274",
+      "historical_gmv_coverage": "0.07659021"
+    },
+    {
+      "budget": "top_50",
+      "method": "random",
+      "selected_sellers": "50.0",
+      "future_late_orders": "34.83",
+      "pool_future_late_orders": "274",
+      "historical_gmv_coverage": "0.12637954"
+    },
+    {
+      "budget": "top_100",
+      "method": "random",
+      "selected_sellers": "100.0",
+      "future_late_orders": "67.815",
+      "pool_future_late_orders": "274",
+      "historical_gmv_coverage": "0.24984889"
+    }
+  ],
+  "provenance": {
+    "trend": "platform_trends.csv",
+    "endpoint and june": "growth_decomposition.csv",
+    "june_groups": "seller_productivity_cohorts.csv",
+    "category": "category_growth.csv and matrix_thresholds.csv",
+    "routes": "fulfillment_groups.csv",
+    "cohort": "cohort_by_day.csv (sum of eligible, repeat and active counts by observation period)",
+    "layers": "seller_layer_metrics.csv",
+    "budget": "strategy_evaluation.csv",
+    "source": "Brazilian E-Commerce Public Dataset by Olist",
+    "source_url": "https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce",
+    "data_license": "CC BY-NC-SA 4.0",
+    "transform": "select aggregate rows and columns, pool cohort counts, redraw figures"
+  }
+}

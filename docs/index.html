@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="基于 Olist 公开订单的经营诊断，分析 GMV 波动、履约环节、商家分层与有限运营名额下的历史风险覆盖。">
+<title>Olist 电商经营诊断与商家运营策略</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#report">跳到报告正文</a>
+<header class="masthead">
+  <div class="frame"><span class="brand">Olist 经营分析</span><a href="https://github.com/layl48022-boop/Olist-Seller-Strategy">GitHub 源码</a></div>
+</header>
+<main id="report" class="frame">
+  <header class="introduction" id="overview">
+    <p class="eyebrow">OLIST / DATA ANALYTICS</p>
+    <h1>Olist 电商经营诊断<br class="title-break">与商家运营策略</h1>
+    <p class="subtitle">基于 Olist 公开订单，分析平台成交规模的变化、商家履约风险及其经营影响，并用历史数据比较不同资源约束下的商家治理策略。</p>
+    <p class="scope">MySQL · Python · Power BI · DAX</p>
+  </header>
+  <dl class="headline" aria-label="关键指标及统计范围">
+    <div><dt>89,110 <small>笔</small></dt><dd>已送达订单<br>2017.02–2018.07</dd></div>
+    <div><dt>1,223.07 <small>万</small></dt><dd>商品 GMV（BRL），不含运费<br>2017.02–2018.07</dd></div>
+    <div><dt>2,215 <small>家</small></dt><dd>已知商家<br>2018.05.01 历史画像</dd></div>
+    <div><dt>39.05<small>%</small></dt><dd>迟交运订单覆盖（107/274）<br>2018.06 回测，30 个名额</dd></div>
+  </dl>
+  <nav class="contents" aria-label="报告目录">
+    <a href="#overview">项目概览</a><a href="#bi">BI 看板</a><a href="#growth">经营诊断</a>
+    <a href="#seller">商家分析</a><a href="#delivery">履约风险</a><a href="#allocation">策略评估</a>
+  </nav>
+
+  <section id="bi" aria-labelledby="bi-title">
+    <h2 id="bi-title">Power BI 看板</h2>
+    <figure class="preview">
+      <a href="assets/dashboards/platform.png"><img src="assets/dashboards/platform.png" width="2632" height="1517" alt="Power BI 平台经营概览，包含月度趋势、6月变化和品类地域概况"></a>
+      <figcaption><strong>平台经营概览</strong>　查看成交规模、月度波动，以及 2018 年 6 月跌幅的构成。三个画面均从 Power BI Desktop 原生报表导出，可点击看大图。</figcaption>
+    </figure>
+    <figure class="preview">
+      <a href="assets/dashboards/sellers.png"><img src="assets/dashboards/sellers.png" width="2632" height="1517" loading="lazy" alt="Power BI 商家运营分析，展示商家价值风险、历史交易和治理信号"></a>
+      <figcaption><strong>商家运营分析</strong>　按经营贡献和质量信号选择排查对象。逐商家诊断表留在本地。</figcaption>
+    </figure>
+    <figure class="preview">
+      <a href="assets/dashboards/fulfillment.png"><img src="assets/dashboards/fulfillment.png" width="2632" height="1517" loading="lazy" alt="Power BI 履约风险分析，比较州内跨州履约阶段及低评分率"></a>
+      <figcaption><strong>履约风险分析</strong>　比较超期率、交运延迟和配送路线，并观察有效评价与送达偏差的关系。</figcaption>
+    </figure>
+  </section>
+
+  <section aria-labelledby="overview-title" class="overview">
+    <p class="eyebrow">01　项目概述</p>
+    <h2 id="overview-title">经营增长、履约差异与治理优先级</h2>
+    <p>2017 年 2 月至 2018 年 7 月，Olist 的商品 GMV 增长主要来自订单规模扩大。2018 年 6 月的回落发生在商家扩张期间，活跃商家增加了 60 家，平台 GMV 却环比下降 12.43%。将两个月的成交商家分组后，降幅集中在连续成交的商家。</p>
+    <p>从成交规模转向运营决策，需要了解哪些商家的质量问题涉及较大的交易金额，以及延迟主要发生在哪个履约环节。商家历史画像用于确定排查对象，州内与跨州订单的用时拆解则帮助定位排查环节。最后，用一个独立历史窗口比较不同治理名额下的名单覆盖表现，为未来试点选择排序规则提供依据。</p>
+  </section>
+
+  <section id="method" aria-labelledby="method-title">
+    <p class="eyebrow">02　数据准备</p>
+    <h2 id="method-title">按业务粒度计算经营与履约指标</h2>
+    <p>分析使用 Olist 公开数据中的九张业务表。订单、商品明细、支付和评价分别记录不同的业务事件，一笔订单可以对应多条商品明细、支付或评价。如果直接把这些表关联到一起，同一笔金额或订单可能被重复计算。因此，分析先按各表的业务粒度处理数据，再根据指标选择订单事实或商品明细聚合视图。地区维度也遵循同一原则。由于地理表的邮编前缀存在重复，州级分析采用商家和客户记录中的州字段。</p>
+    <dl class="methods">
+      <div><dt>订单状态与取消率</dt><dd>99,441 笔原始订单中有 775 笔没有商品明细。与商品明细做内连接会排除这些订单，使全状态取消率从 625/99,441（0.63%）降至 461/98,666（0.47%）。因此，取消率以订单事实为准，商品经营指标以有效商品明细为准。</dd></div>
+      <div><dt>商品金额、支付与评价</dt><dd>2,961 笔订单对应多条支付记录，因此先按订单汇总支付额。商品 GMV 加总已送达订单中合格的商品价格，运费与支付额另列，金额以巴西雷亚尔（BRL）计。547 笔订单在源表中有多条评价，每笔订单先筛查评分与时间是否合格，再选取最后一条有效评价。</dd></div>
+      <div><dt>交运延迟与超预计交付</dt><dd>交运延迟衡量实际交运是否晚于合格商品明细的最早交运截止时间，商家对比使用已送达的单商家订单。超预计交付衡量实际签收日期是否晚于预计送达日期。两项指标分别使用满足各自口径的订单作为分母。</dd></div>
+      <div><dt>历史时点可用信息</dt><dd>商家画像与历史排序只用决策日之前已可见的成交、交运与评价。价格、主营品类、地址和承诺时间等部分字段缺少完整的历史版本。已有记录可以核对先确定名单再匹配后续结果的程序顺序，这一顺序缺少外部独立时间戳佐证。</dd></div>
+    </dl>
+  </section>
+   <section id="growth" aria-labelledby="growth-title">
+    <p class="eyebrow">03　平台经营</p>
+    <h2 id="growth-title">平台增长主要由订单规模驱动</h2>
+    <p>2017 年 2 月至 2018 年 7 月，平台在 18 个可比下单月内累计实现商品 GMV <strong>1,223.07 万 BRL</strong>，共有 2,771 家商家发生有效交易，各商家在整个区间内去重计数。同期月度 GMV 由 23.42 万 BRL 增至 86.80 万 BRL。</p>
+    <figure>
+      <img src="assets/figures/01-gmv-trend.png" width="1380" height="750" alt="月度商品GMV与有效订单，两条曲线在2017年11月出现峰值，2018年6月回落">
+      <figcaption><strong>图 1</strong>　商品 GMV 与有效订单按下单月并列展示。2018 年 8 月以后不纳入此趋势范围。</figcaption>
+    </figure>
+    <p>月度成交额上升既可能来自订单增多，也可能来自每单金额提高。将 GMV 写成订单量与客单价的乘积，再按两期平均值对称分摊二者同时变化产生的交叉项，可以将首尾月份 <strong>63.37 万 BRL</strong> 的净增额分解到两个因素。订单规模扩张贡献 63.67 万 BRL，客单价变化抵消 0.30 万 BRL。</p>
+    <figure>
+      <img src="assets/figures/02-growth-bridge.png" width="1380" height="622" loading="lazy" alt="首尾月GMV从23.42万到86.80万，订单量贡献63.67万，客单价抵消0.30万">
+      <figcaption><strong>图 2</strong>　首尾月 GMV 桥图。订单量贡献为订单量差乘两期平均客单价，客单价贡献为价格差乘两期平均订单量。</figcaption>
+    </figure>
+    <p>把经营趋势与履约质量放在一起观察，可以判断成交扩张期间是否需要增加履约监测。2017 年 11 月的 GMV 达到观察期峰值，环比增长 52.37%。同月超预计交付率从上月的 4.18%（187/4,478 笔）升至 12.40%（904/7,288 笔），说明成交高峰也需要单独关注履约表现。</p>
+
+    <h3>2018 年 6 月商家数量增长未能弥补单商家产出下滑</h3>
+    <p>2018 年 6 月，平台 GMV 由 97.75 万 BRL 降至 85.61 万 BRL，环比下降 12.43%。沿用订单量与客单价的拆解口径，订单减少对应 9.27 万 BRL 的降幅，客单价下行又带来 2.88 万 BRL 的降幅。为了判断这次回落是否与供给收缩有关，再将 GMV 拆为活跃商家数与单商家平均 GMV。</p>
+    <p>当月活跃商家由 1,105 家增至 1,165 家，单商家平均 GMV 则由 884.66 BRL 降至 734.83 BRL。按两项贡献拆算，商家数量增长对应 4.86 万 BRL 的增量，单商家产出下降对应 17.01 万 BRL 的减量。由于平均产出既会随商家自身成交变化，也会受商家构成影响，进一步比较连续成交、仅 5 月成交及仅 6 月成交的三组商家。</p>
+    <p>连续两个月均有交易的 799 家商家，订单量从 6,287 笔降至 5,547 笔，GMV 合计减少 <strong>120,489.82 BRL</strong>，占平台当月 GMV 净降幅的 99.20%。仅在一个月成交的两组商家合计带来 977.01 BRL 的净减量。两种拆解进一步缩小了排查范围，应先按品类和重点商家核查连续成交商家的订单流失，再结合流量、库存和商品供给记录判断原因。现有订单记录缺少这些过程数据，暂时无法判断订单减少的具体原因。</p>
+    <figure>
+      <img src="assets/figures/03-june-diagnosis.png" width="1380" height="952" loading="lazy" alt="2018年6月GMV从97.75万降至85.61万，订单量和客单价均下降，两月均成交商家净减12.05万">
+      <figcaption><strong>图 3</strong>　同一净变动的两种解释。上图按订单量和客单价拆解，下图按两月成交商家组合拆解，各自加总得到 <strong>−121,466.83 BRL</strong>。仅单月成交指本数据中的观测结果。</figcaption>
+    </figure>
+
+    <h3>腕表礼品的成交集中在头部商家</h3>
+    <p>平台总量能够说明增长来自交易规模，但运营侧还需要知道增长集中在哪些品类。比较 2017 年和 2018 年各自的 2–7 月，腕表礼品和美妆健康合计贡献平台同期 GMV 净增的 <strong>24.63%</strong>。其中，腕表礼品排名前 10% 的商家贡献了该品类观察期 GMV 的 77.77%。对这类增长贡献较大、成交又集中于头部商家的品类，可将重点商品的供给稳定性和可替代供给纳入跟踪。</p>
+    <figure>
+      <img src="assets/figures/04-categories.png" width="1380" height="682" loading="lazy" alt="品类规模与增长散点图，腕表礼品和美妆健康位于高规模高增长区">
+      <figcaption><strong>图 4</strong>　25 个两期各至少 100 笔订单且已确认译名的品类。虚线为该组样本的规模和增长率中位数。</figcaption>
+    </figure>
+  </section>
+
+  <section id="seller" aria-labelledby="seller-title">
+    <p class="eyebrow">04　商家运营</p>
+    <h2 id="seller-title">结合经营价值与质量风险识别重点商家</h2>
+    <p>平台活跃商家数随月份变化，单月的成交情况只能说明商家在当月是否有交易。为判断供给能否持续，分析从每家商家首次可观察到的交易起算，仅纳入具备完整随访条件的商家，分别观察再次成交和窗口末期的活跃情况。</p>
+    <p>在具备 30 天随访条件的 2,360 家商家中，1,414 家在 30 天内再次成交。以 90 天随访样本为例，79.03% 的商家曾在窗口内再次成交，54.22% 在窗口最后 30 天仍有成交。累计再次成交说明商家是否回来交易，窗口末期的活跃情况则反映成交能否延续。因此，历史画像同时考虑成交规模和活跃情况。</p>
+    <figure>
+      <img src="assets/figures/06-seller-continuity.png" width="1380" height="615" loading="lazy" alt="30、60、90天再次成交率和最后30天仍成交率，90天分别为79%和54%">
+      <figcaption><strong>图 5</strong>　累计再次成交和窗口末 30 天仍成交。各时间窗仅使用有完整随访的商家。</figcaption>
+    </figure>
+    <p>以 2018 年 5 月 1 日为观察时点，商家价值依据近 90 日已确认成交额、订单量及最近三个已结束月份的活跃情况衡量。质量风险分别考察交运延迟和低评分，两项指标各有至少 10 笔有效样本时，才进行完整质量分层。</p>
+    <p>个别异常订单容易抬高低交易量商家的观测风险率。为降低小样本波动对分层的影响，分析以 Wilson 置信下界与主营品类的风险基准比较。只有下界超过基准时，对应指标才被视为具有足够的异常信号。主营品类样本不足时使用平台基准。</p>
+    <p>在该时点的 2,215 家可见商家中，<strong>144 家高价值高风险商家</strong>占总数的 6.50%，贡献近 90 日可验证商品 GMV 的 <strong>41.73%</strong>，可列为优先治理对象。另有 1,831 家商家的质量观察样本不足，完整风险判断应保留为未知。若其中某项信号已具备充分样本，可据该项证据安排初步排查。</p>
+    <figure>
+      <img src="assets/figures/07-seller-tiers.png" width="1380" height="690" loading="lazy" alt="重点治理商家6.5%贡献41.7% GMV，质量待确认商家82.7%贡献25.8% GMV">
+      <figcaption><strong>图 6</strong>　时点共有 2,215 家可见商家。GMV 占比按各组近 90 日可验证商品 GMV 除以该时点总额。</figcaption>
+    </figure>
+    <p>确定优先商家之后，还需要根据风险来源安排排查。交运延迟主要涉及备货和物流交接，低评分则应结合评价时点检查商品及售后体验。对于同时触发两项信号的商家，可以沿订单时间线并行核查。</p>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="重点商家治理分流">
+      <table>
+        <thead><tr><th scope="col">已观察到的信号</th><th scope="col">商家数</th><th scope="col">建议先检查</th></tr></thead>
+        <tbody>
+          <tr><td>仅交运风险</td><td>34</td><td>备货、交接及物流首扫是否在承诺前完成</td></tr>
+          <tr><td>仅低评分风险</td><td>77</td><td>区分签收前后，检查有效评价中的商品与售后信号</td></tr>
+          <tr><td>两项风险同时出现</td><td>33</td><td>按订单串起时间线并行排查，再确定优先解决的环节</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="delivery" aria-labelledby="delivery-title">
+    <p class="eyebrow">05　履约质量</p>
+    <h2 id="delivery-title">跨州订单的额外履约时间主要发生在交运后</h2>
+    <p>商家风险分层中的交运延迟只衡量包裹进入配送环节之前的表现。要确定超期应从备货交接还是配送环节查起，需要比较州内和跨州订单的履约时间。跨州交易占观察期商品 GMV 的 69.11%。在州归属明确的单商家订单中，跨州超预计交付率为 <strong>8.51%</strong>，约为州内 4.07% 的两倍，而两组的交运延迟率相近，分别为 8.91% 和 8.80%。</p>
+    <p>为定位差距，将同时具备有效下单、交运和签收时间的订单分为下单至交运、交运至签收两段，并在同一批订单上计算两段平均用时。跨州订单的平均总耗时比州内长 7.43 天，其中 7.30 天的差距来自交运至签收阶段。</p>
+    <figure>
+      <img src="assets/figures/05-delivery.png" width="1380" height="525" loading="lazy" alt="州内平均8.13天、跨州平均15.56天，最大的差距来自交运到签收">
+      <figcaption><strong>图 7</strong>　州内 31,084 笔、跨州 56,744 笔单商家订单，均有合理顺序的下单、交运和签收时间。两段均在同一批订单上计算平均用时。</figcaption>
+    </figure>
+    <p>进一步按路线拆分，可以确定优先核查的范围。SP→RJ 线路有 1,127/7,549 笔订单超期（14.93%），SP→MG 线路则为 384/6,832 笔（5.62%）。SP→RJ 可优先核查交运后的长尾耗时，并结合承运商、商品及承诺时效判断超期集中在哪些情形。公开数据缺少承运商和具体线路配置，当前只能定位需要核查的阶段及路线。</p>
+    <p>履约时效是否与低评分有关，还需要考虑评价发生的时间。在全部有效代表评价中，提前或准时送达组有 7,731/82,514 条低评分（9.37%），晚 8 天及以上的组有 2,152/2,708 条（79.47%）。仅采用签收时或之后的有效代表评价时，严重超期组的低评分比例为 31.51%（23/73 条）。评价范围收窄后，样本量和比例均发生明显变化，说明低评分排查应同时查看履约时间、评价时点和商品售后记录。这里观察到的是时效与评分的关联，无法据此估计延迟对评分的单独影响。</p>
+  </section>
+
+  <section id="allocation" aria-labelledby="allocation-title">
+    <p class="eyebrow">06　策略评估</p>
+    <h2 id="allocation-title">运营名额变化影响商家治理策略的选择</h2>
+    <p>商家分层提供了排查方向，但实际运营通常只能先处理部分商家。为比较不同排序规则在相同名额下能覆盖多少风险，以 2018 年 6 月 1 日为决策时点，选取当时交运和评价样本均达到门槛的 <strong>396 家</strong>商家作为共同候选范围。先用当时可见的信息确定资格、排序和名额，再用 7 月 31 日零时前可见的信息核对 6 月下单的交运结果。候选商家共有 <strong>274 笔</strong>可用于覆盖评估的迟交运订单。</p>
+    <figure>
+      <img src="assets/figures/08-capacity.png" width="1380" height="705" loading="lazy" alt="10个名额GMV排序覆盖61笔、迟交数排序33笔；30个名额两者分别94和107笔">
+      <figcaption><strong>图 8</strong>　同一候选范围内的名额对照。随机基线是 200 次随机分配的均值，横轴为名单商家数。</figcaption>
+    </figure>
+    <p>当治理名额为 10 家时，按历史 GMV 排序覆盖 61 笔后续迟交运订单，高于按历史迟交运订单数排序的 33 笔。名额扩大到 30 家后，历史迟交运订单数排序覆盖 107 笔（39.05%），超过 GMV 排序的 94 笔。两份名单对候选范围内历史 GMV 的覆盖率分别为 22.07% 和 40.83%。因此，选择排序规则时，应明确当前任务更重视覆盖迟交运订单，还是同时希望触及较大的经营规模。</p>
+    <p>订单覆盖和商家风险确认回答不同的问题。396 家候选商家中，210 家的后续样本足以判断商家级风险，其中 38 家确认高风险。按历史迟交运订单数选出的 30 家中，25 家可评，确认高风险的有 13 家。后续只有 1–4 笔合格交运订单的商家，即使出现可计入覆盖的迟交，也仍缺乏足够样本作商家级判断。</p>
+    <p>这次验证衡量的是单一历史窗口中名单与后续迟交运订单的重合程度。要判断治理能否改善履约，可在新窗口预先确定名额及订单量、GMV 等护栏指标，按商家随机分配试点，并比较实际迟交表现。</p>
+  </section>
+
+  <section id="limits" aria-labelledby="limits-title">
+    <p class="eyebrow">07　结论与局限</p>
+    <h2 id="limits-title">现有证据支持确定排查范围，治理效果仍需试点验证</h2>
+    <p>现阶段可以据此区分两类运营工作。经营和履约诊断用于确定先调查哪些商家、路线及环节，历史验证则用于比较不同名额下可优先采用哪些排序规则。是否将名单转为常规治理流程，取决于试点能否带来可测量的履约改善。</p>
+    <p>上述诊断基于订单记录，缺少流量、库存、承运商及真实干预记录。6 月的经营下滑、跨州履约时差以及不同排序规则的历史覆盖，可以用于制定排查和试点方案。业务原因需要补充过程数据，干预收益和策略在不同季节的稳定性需要后续验证。</p>
+  </section>
+  <footer id="source">
+    <p>数据来源为 Olist 发布的 Brazilian E-Commerce Public Dataset。本文对数据进行了清洗、聚合与制图。图表及配套数据口径承接源数据的 CC BY-NC-SA 4.0 条件。<a href="https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce">数据原页</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">许可说明</a></p>
+    <p><a href="https://github.com/layl48022-boop/Olist-Seller-Strategy">GitHub 仓库</a> · <a href="reproduction.md">SQL 与 Python 复现</a> · <a href="power-bi.md">Power BI 模型与 DAX</a> · <a href="data-source.md">数据来源与版本</a></p>
+  </footer>
+</main>
+</body>
+</html>

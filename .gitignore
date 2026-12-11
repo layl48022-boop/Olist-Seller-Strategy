@@ -1,0 +1,13 @@
+/.env
+/.env.*
+!/.env.example
+/.venv/
+/data/
+/tmp/
+/reports/
+/archive (1).zip
+*.pbix
+*.pbip
+*.pbit
+__pycache__/
+*.py[cod]

@@ -1,0 +1,50 @@
+{
+  "scope": {
+    "candidate_month_start": "2017-02-01",
+    "description_end": "2018-08-01",
+    "earliest_observable_purchase_day": "2016-09-04"
+  },
+  "development": [
+    "2017-10-01",
+    "2017-11-01",
+    "2017-12-01"
+  ],
+  "validation": [
+    "2018-03-01"
+  ],
+  "candidate_snapshot": "2018-05-01",
+  "reserved_test": [
+    "2018-06-01"
+  ],
+  "lookback_days": [
+    30,
+    60,
+    90
+  ],
+  "label_days": 30,
+  "maturity_days": 30,
+  "analysis_data_cutoff_exclusive": "2018-08-01",
+  "value": {
+    "quantile": 0.75,
+    "weights": {
+      "gmv": 0.55,
+      "orders": 0.3,
+      "active_months": 0.15
+    }
+  },
+  "quality": {
+    "minimum_orders_each_signal": 10,
+    "min_peer_sellers": 15,
+    "min_peer_events_per_metric": 100,
+    "wilson_z": 1.959963984540054,
+    "weights": {
+      "handoff": 0.7,
+      "review": 0.3
+    }
+  },
+  "label": {
+    "min_eligible_handoff_orders": 5,
+    "min_late_events": 2,
+    "benchmark": "frozen_category_or_platform_handoff"
+  }
+}
